@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <link rel="preconnect" href="https://yoshitsugu.net">
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
+        <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+        <title>AI推測機能つきSKKを作った - TSUGULOG</title>
+        <meta name="description" content="yoshitsugu's blog">
+        <link rel="shortcut icon" href="../images/favicon.ico" type="image/x-icon">
+        <link rel="icon" href="../images/favicon.ico" type="image/x-icon">
+        <meta property="og:title" content="AI推測機能つきSKKを作った - TSUGULOG" />
+        <meta property="og:type" content="blog" />
+        <meta property="og:image" content="https://yoshitsugu.net/images/title.png" />
+        <meta property="og:site_name" content="TSUGULOG" />
+        <meta property="og:url" content="https://yoshitsugu.net/posts/2026-12-29-tgskk.html" />
+        <meta property="og:description" content="
+    Posted on 2026-12-29
+    
+    
+    , Tags: SKK, IME, Rust
+    
+
+
+最近、自分の開発マシン(Linux, Windows)では自作のSKKを使っているので紹介する。yoshitsugu/tgskk に公開している。
+" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:site" content="@_yoshitsugu" />
+        <meta name="twitter:title" content="AI推測機能つきSKKを作った - TSUGULOG" />
+        <meta name="twitter:image" content="https://yoshitsugu.net/images/title.png" />
+        <meta name="twitter:description" content="
+    Posted on 2026-12-29
+    
+    
+    , Tags: SKK, IME, Rust
+    
+
+
+最近、自分の開発マシン(Linux, Windows)では自作のSKKを使っているので紹介する。yoshitsugu/tgskk に公開している。
+" />
+        <link rel="stylesheet" href="../css/pure-min.css">
+        <link rel="stylesheet" href="../css/grids-responsive-min.css">
+        <link rel="stylesheet" href="../css/blog.css">
+        
+        <link rel="stylesheet" href="../css/highlight.css">
+        
+        <link rel="author" href="https://www.hatena.ne.jp/k0yoshitsugu/" />
+        
+        <script type="text/javascript" id="MathJax-script" defer src="../js/tex-chtml.js"></script>
+        
+    </head>
+    <body>
+        <div id="wrapper">
+            <div id="container">
+                <header id="header" class="pure-menu pure-menu-horizontal">
+                    <div id="logo" class="pure-menu-heading pure-menu-link">
+                        <a href="../" class="pure-menu-link">TSUGULOG</a>
+                    </div>
+                    <ul class="pure-menu-list header-menu">
+                        <li class="pure-menu-item"><a href="../" class="pure-menu-link">Home</a></li>
+                        <li class="pure-menu-item"><a href="../archive.html" class="pure-menu-link">Archive</a></li>
+                        <li class="pure-menu-item"><a href="../about.html" class="pure-menu-link">About</a></li>
+                    </ul>
+                </header>
+                <main id="content" role="main">
+                    <h1>AI推測機能つきSKKを作った</h1>
+
+                    <div class="info">
+    <span class="date">Posted on 2026-12-29</span>
+    
+    
+    <span class="tags">, Tags: <a title="All pages tagged 'SKK'." href="../tags/SKK.html" rel="tag">SKK</a>, <a title="All pages tagged 'IME'." href="../tags/IME.html" rel="tag">IME</a>, <a title="All pages tagged 'Rust'." href="../tags/Rust.html" rel="tag">Rust</a></span>
+    
+</div>
+
+<p>最近、自分の開発マシン(Linux, Windows)では自作のSKKを使っているので紹介する。<a href="https://github.com/yoshitsugu/tgskk">yoshitsugu/tgskk</a> に公開している。</p>
+<!--more-->
+<h2 id="ai推測ime">AI推測IME</h2>
+<p>普段、私はPCではSKKで日本語入力をしている。SKKは一般的なIMEと比べると癖のある入力方式だが、変換の単位を自分で決められ、カタカナも入力しやすいので重宝している。<br />
+最近、<a href="https://koyasi777.com/mozkey/">Mozkey</a> や <a href="https://exner.jp/">Exner日本語入力</a>などローカルで動く小さなAI(LLM)によって変換候補を最適化するIMEがでてきており、私の環境(メインLinux、サブWindows、かつSKK)でも同様のことができないか、と思った。</p>
+<h2 id="やりたいこと">やりたいこと</h2>
+<ul>
+<li>SKKを使う。</li>
+<li>ローカルで動く小さなAI(ここでは<a href="https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf">Zenz</a>)を使って予測候補を並び変える。</li>
+<li>高速入力時も妨げにならないように、並び換えを待つ時間はある程度で打ち切る。</li>
+<li>Linux と Windowsに対応する。
+<ul>
+<li>Linux版はibusとfcitxに対応する</li>
+</ul></li>
+<li>skkservにも対応する。ただし、オプトアウトできる。
+<ul>
+<li>かなり昔に作っていた <a href="https://github.com/yoshitsugu/google-ime-skkserv-rs">google imeをskkservとして使えるようにするもの</a> も組込みたかった。</li>
+</ul></li>
+</ul>
+<h2 id="実装">実装</h2>
+<p>実装は全てAIにやらせた。結構すぐにLinux版はでき、試すことができた。その後、Windows版も作り、サブPCのほうも自作SKKになった。変換速度が遅くて気にいらなかったので、最適化をするなど何度か使い勝手についてのやりとりを重ねておおむね落ち着いてきた。<br />
+とにかく変換待ちのストレスは減らしたいので、速度についてはテストをたくさん書くように指示した。また、<a href="https://github.com/yoshitsugu/tgskk/blob/main/docs/simulation-testing.md">FoundationDBライクなシミュレーションテスト</a>でflakyな部分をできるだけ減らしたかったが、これはどこまで効果があったのかあまり検証できていない。</p>
+<h2 id="できたもの">できたもの</h2>
+<p>最初にも書いたが、 <a href="https://github.com/yoshitsugu/tgskk">yoshitsugu/tgskk</a> にコードは公開している。</p>
+<ul>
+<li>Windowsも一応インストールできるようにしているが、とりあえず自分で使う用として作ったのでインストール時に警告がでるのはそのままにしている。</li>
+<li>google ime skkservのオプションをつけない限りは外部との通信は発生しない</li>
+</ul>
+<h2 id="感想">感想</h2>
+<p>AIに作らせることで、ソフトウェア分野においては、ほしいものは割と簡単に手にはいるようになった<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>。<a href="../posts/2026-11-07-thoughts-on-using-ai.html">前回の記事</a>にも書いたが、自分は何がほしいのか、どういうところにこだわりたいのか、を持つのがより大事になりそうだ。</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>ソフトウェアが供給過剰になっている、という批判もある。<a href="https://news.ycombinator.com/item?id=51061881">Tell HN: Everyone is building something and no one is using anything</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+<div class="social-buttons">
+<a href="http://b.hatena.ne.jp/entry/https://yoshitsugu.net/posts/2026-12-29-tgskk.html" class="hatena-bookmark-button" data-hatena-bookmark-title="AI推測機能つきSKKを作った - TSUGULOG" data-hatena-bookmark-layout="standard-noballoon" data-hatena-bookmark-lang="en" title="このエントリーをはてなブックマークに追加"><img src="https://b.st-hatena.com/images/entry-button/button-only@2x.png" alt="このエントリーをはてなブックマークに追加" width="20" height="20" style="border: none;" /></a><script type="text/javascript" src="https://b.st-hatena.com/js/bookmark_button.js" charset="utf-8" async="async"></script>
+</div>
+
+
+                </main>
+            </div>
+            <footer id="footer">
+                &copy; 2016 Kota Yoshitsugu <br>
+                This site is powered by
+                <a href="http://jaspervdj.be/hakyll" target="_blank">Hakyll</a>
+                , <a href="http://purecss.io/" target="_blank">Pure.css</a>
+                <div class="privacy">
+                  This site uses <a href="https://blog.cloudflare.com/privacy-first-web-analytics/" target="_blank">Cloudflare Web Analytics</a>. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank">Cloudflare’s Privacy Policy</a> for more details.
+                </div>
+            </footer>
+      </div>
+    </body>
+</html>

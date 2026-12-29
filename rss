@@ -7,8 +7,25 @@
         <description><![CDATA[yoshitsugu's blog]]></description>
         <atom:link href="https://yoshitsugu.net/rss" rel="self"
                    type="application/rss+xml" />
-        <lastBuildDate>Sat, 07 Nov 2026 00:00:00 UT</lastBuildDate>
+        <lastBuildDate>Tue, 29 Dec 2026 00:00:00 UT</lastBuildDate>
         <item>
+    <title>AI推測機能つきSKKを作った</title>
+    <link>https://yoshitsugu.net/posts/2026-12-29-tgskk.html</link>
+    <description><![CDATA[
+    Posted on 2026-12-29
+    
+    
+    , Tags: SKK, IME, Rust
+    
+
+
+最近、自分の開発マシン(Linux, Windows)では自作のSKKを使っているので紹介する。yoshitsugu/tgskk に公開している。
+]]></description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 UT</pubDate>
+    <guid>https://yoshitsugu.net/posts/2026-12-29-tgskk.html</guid>
+    <dc:creator>Kota Yoshitsugu</dc:creator>
+</item>
+<item>
     <title>AIを便利に使うために考えていること</title>
     <link>https://yoshitsugu.net/posts/2026-11-07-thoughts-on-using-ai.html</link>
     <description><![CDATA[
@@ -159,23 +176,6 @@ A Philosophy of Software Design, 2nd Edition (English Edition) / John Ousterhout
 ]]></description>
     <pubDate>Tue, 23 Nov 2021 00:00:00 UT</pubDate>
     <guid>https://yoshitsugu.net/posts/2021-11-23-review-ruby-cherry-book-2nd-edition.html</guid>
-    <dc:creator>Kota Yoshitsugu</dc:creator>
-</item>
-<item>
-    <title>フィヨルドブートキャンプのメンターをはじめた</title>
-    <link>https://yoshitsugu.net/posts/2021-07-02-start-fjord-bootcamp-mentor.html</link>
-    <description><![CDATA[
-    Posted on 2021-07-02
-    
-    
-    , Tags: フィヨルドブートキャンプ
-    
-
-
-6月からフィヨルドブートキャンプのメンターに参加させてもらえることになったので、現状を書いておく。
-]]></description>
-    <pubDate>Fri, 02 Jul 2021 00:00:00 UT</pubDate>
-    <guid>https://yoshitsugu.net/posts/2021-07-02-start-fjord-bootcamp-mentor.html</guid>
     <dc:creator>Kota Yoshitsugu</dc:creator>
 </item>
 
